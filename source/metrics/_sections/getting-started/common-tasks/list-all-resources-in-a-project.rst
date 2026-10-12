@@ -72,13 +72,13 @@ of a certain type for a project (e.g. ``instance``).
       curl -s \
            -H "X-Auth-Token: ${OS_TOKEN}" \
            -H "Accept: application/json" \
-           https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/resource/${resource_type}
+           https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/resource/${resource_type}
 
     Example output:
 
     .. code-block:: console
 
-      $ curl -s -H "X-Auth-Token: ${OS_TOKEN}" -H "Accept: application/json" https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/resource/instance | jq
+      $ curl -s -H "X-Auth-Token: ${OS_TOKEN}" -H "Accept: application/json" https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/resource/instance | jq
       [
         {
           "id": "af6b97d9-d172-4e06-b565-db1e97097340",

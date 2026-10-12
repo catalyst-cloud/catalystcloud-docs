@@ -157,7 +157,7 @@ usage trends of each volume in a graph.
            -H "X-Auth-Token: ${OS_TOKEN}" \
            -H "Content-Type: application/json" \
            -H "Accept: application/json" \
-           https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/aggregates \
+           https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/aggregates \
            --url-query "start=${start}" \
            --url-query "stop=${stop}" \
            --url-query "granularity=3600" \
@@ -167,7 +167,7 @@ usage trends of each volume in a graph.
 
     .. code-block:: console
 
-      $ curl -s -X POST -H "X-Auth-Token: ${OS_TOKEN}" -H "Content-Type: application/json" -H "Accept: application/json" https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/aggregates --url-query "start=${start}" --url-query "stop=${stop}" --url-query "granularity=3600" --data-binary "@payload.json" | jq
+      $ curl -s -X POST -H "X-Auth-Token: ${OS_TOKEN}" -H "Content-Type: application/json" -H "Accept: application/json" https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/aggregates --url-query "start=${start}" --url-query "stop=${stop}" --url-query "granularity=3600" --data-binary "@payload.json" | jq
       {
         "measures": {
           "c8b2efc5-fb26-4bf8-851a-05f141b2f6f5": {

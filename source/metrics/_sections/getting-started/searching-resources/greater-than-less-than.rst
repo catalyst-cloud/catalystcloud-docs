@@ -97,14 +97,14 @@ created within the month of July.
            -H "X-Auth-Token: ${OS_TOKEN}" \
            -H "Content-Type: application/json" \
            -H "Accept: application/json" \
-           https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/search/resource/instance \
+           https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/search/resource/instance \
            --data-binary "@payload.json"
 
     Example output:
 
     .. code-block:: console
 
-      $ curl -s -X POST -H "X-Auth-Token: ${OS_TOKEN}" -H "Content-Type: application/json" -H "Accept: application/json" https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/search/resource/instance ---data-binary "@payload.json" | jq
+      $ curl -s -X POST -H "X-Auth-Token: ${OS_TOKEN}" -H "Content-Type: application/json" -H "Accept: application/json" https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/search/resource/instance ---data-binary "@payload.json" | jq
       [
         {
           "id": "2a50f066-8e1e-44b1-b355-091d88fdac7f",

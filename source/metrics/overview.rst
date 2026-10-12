@@ -162,7 +162,6 @@ When querying measures for a given :ref:`aggregation method <metrics-aggregation
 (e.g. ``mean``, ``max``, or ``sum``), the Metrics Service returns measures in the following format:
 
 .. list-table::
-   :width: 50%
    :header-rows: 1
 
    * - Timestamp (ISO 8601)
@@ -208,7 +207,6 @@ one or more **aggregation methods** are used to query measures.
 Here are the aggregation methods available on our pre-aggregated metrics:
 
 .. list-table::
-  :width: 75%
   :header-rows: 1
   :widths: 15 60
 
@@ -268,7 +266,6 @@ After the retention period has passed, old measures are **expired** and no longe
 Here are our available granularity settings:
 
 .. list-table::
-   :width: 50%
    :header-rows: 1
 
    * - Granularity (secs)
@@ -300,7 +297,7 @@ Our metrics are collected using a number of different methods,
 which determines how and when measures are generated.
 
 .. list-table::
-   :widths: 10 90
+   :widths: 20 80
    :header-rows: 1
 
    * - Collection Type
@@ -330,7 +327,7 @@ We classify our metrics under one of the following categories, depending on the 
 This determines the :ref:`aggregation methods <metrics-aggregation-methods>` available for use on a metric.
 
 .. list-table::
-   :widths: 10 50 30
+   :widths: 20 50 30
    :header-rows: 1
 
    * - Metric Type

@@ -210,7 +210,7 @@ their status metrics, see the :ref:`metrics-reference`.
            -H "X-Auth-Token: ${OS_TOKEN}" \
            -H "Content-Type: application/json" \
            -H "Accept: application/json" \
-           https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/aggregates \
+           https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/aggregates \
            --url-query "start=${start}" \
            --url-query "stop=${stop}" \
            --url-query "granularity=600" \
@@ -220,7 +220,7 @@ their status metrics, see the :ref:`metrics-reference`.
 
     .. code-block:: console
 
-      $ curl -s -X POST -H "X-Auth-Token: ${OS_TOKEN}" -H "Content-Type: application/json" -H "Accept: application/json" https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/aggregates --url-query "start=${start}" --url-query "stop=${stop}" --url-query "granularity=600" --data-binary "@payload.json" | jq
+      $ curl -s -X POST -H "X-Auth-Token: ${OS_TOKEN}" -H "Content-Type: application/json" -H "Accept: application/json" https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/aggregates --url-query "start=${start}" --url-query "stop=${stop}" --url-query "granularity=600" --data-binary "@payload.json" | jq
       {
         "measures": {
           "af6b97d9-d172-4e06-b565-db1e97097340": {
@@ -474,7 +474,7 @@ types of instances, e.g. instances that use GPU-accelerated flavours.
            -H "X-Auth-Token: ${OS_TOKEN}" \
            -H "Content-Type: application/json" \
            -H "Accept: application/json" \
-           https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/aggregates \
+           https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/aggregates \
            --url-query "start=${start}" \
            --url-query "stop=${stop}" \
            --url-query "granularity=600" \
@@ -484,7 +484,7 @@ types of instances, e.g. instances that use GPU-accelerated flavours.
 
     .. code-block:: console
 
-      $ curl -s -X POST -H "X-Auth-Token: ${OS_TOKEN}" -H "Content-Type: application/json" -H "Accept: application/json" https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/aggregates --url-query "start=${start}" --url-query "stop=${stop}" --url-query "granularity=600" --data-binary "@payload.json" | jq
+      $ curl -s -X POST -H "X-Auth-Token: ${OS_TOKEN}" -H "Content-Type: application/json" -H "Accept: application/json" https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/aggregates --url-query "start=${start}" --url-query "stop=${stop}" --url-query "granularity=600" --data-binary "@payload.json" | jq
       {
         "measures": {
           "054c7b9c-1560-4a52-8e83-dddb6a3de291": {
@@ -697,7 +697,7 @@ to return the metadata for the found instances in the same query.
            -H "X-Auth-Token: ${OS_TOKEN}" \
            -H "Content-Type: application/json" \
            -H "Accept: application/json" \
-           https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/aggregates \
+           https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/aggregates \
            --url-query "start=${start}" \
            --url-query "stop=${stop}" \
            --url-query "granularity=600" \
@@ -708,7 +708,7 @@ to return the metadata for the found instances in the same query.
 
     .. code-block:: console
 
-      $ curl -s -X POST -H "X-Auth-Token: ${OS_TOKEN}" -H "Content-Type: application/json" -H "Accept: application/json" https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/aggregates --url-query "start=${start}" --url-query "stop=${stop}" --url-query "granularity=600" --url-query "details=true" --data-binary "@payload.json" | jq
+      $ curl -s -X POST -H "X-Auth-Token: ${OS_TOKEN}" -H "Content-Type: application/json" -H "Accept: application/json" https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/aggregates --url-query "start=${start}" --url-query "stop=${stop}" --url-query "granularity=600" --url-query "details=true" --data-binary "@payload.json" | jq
       {
         "measures": {
           "054c7b9c-1560-4a52-8e83-dddb6a3de291": {

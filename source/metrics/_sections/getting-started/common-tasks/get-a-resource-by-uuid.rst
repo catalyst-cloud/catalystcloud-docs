@@ -99,13 +99,13 @@ associated with the resource.
       curl -s \
            -H "X-Auth-Token: ${OS_TOKEN}" \
            -H "Accept: application/json" \
-           https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/resource/${resource_type}/${resource_id}
+           https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/resource/${resource_type}/${resource_id}
 
     Example output:
 
     .. code-block:: console
 
-      $ curl -s -H "X-Auth-Token: ${OS_TOKEN}" -H "Accept: application/json" https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/resource/instance/af6b97d9-d172-4e06-b565-db1e97097340 | jq
+      $ curl -s -H "X-Auth-Token: ${OS_TOKEN}" -H "Accept: application/json" https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/resource/instance/af6b97d9-d172-4e06-b565-db1e97097340 | jq
       {
         "id": "af6b97d9-d172-4e06-b565-db1e97097340",
         "creator": "42dcfd23b04a4006b9e2b08c0a835aeb:70d50fbf0c2148689aa2c319351e634d",

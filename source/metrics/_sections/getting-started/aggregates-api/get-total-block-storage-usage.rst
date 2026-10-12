@@ -242,7 +242,7 @@ being consumed in your project on an hourly basis over 1 day as a single figure.
            -H "X-Auth-Token: ${OS_TOKEN}" \
            -H "Content-Type: application/json" \
            -H "Accept: application/json" \
-           https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/aggregates \
+           https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/aggregates \
            --url-query "start=${start}" \
            --url-query "stop=${stop}" \
            --url-query "granularity=3600" \
@@ -252,7 +252,7 @@ being consumed in your project on an hourly basis over 1 day as a single figure.
 
     .. code-block:: console
 
-      $ curl -s -X POST -H "X-Auth-Token: ${OS_TOKEN}" -H "Content-Type: application/json" -H "Accept: application/json" https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/aggregates --url-query "start=${start}" --url-query "stop=${stop}" --url-query "granularity=3600" --data-binary "@payload.json" | jq
+      $ curl -s -X POST -H "X-Auth-Token: ${OS_TOKEN}" -H "Content-Type: application/json" -H "Accept: application/json" https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/aggregates --url-query "start=${start}" --url-query "stop=${stop}" --url-query "granularity=3600" --data-binary "@payload.json" | jq
       {
         "measures": {
           "aggregated": [

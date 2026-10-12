@@ -188,13 +188,13 @@ of a resource's state, either over its entire lifetime or for a specific time pe
       curl -s \
            -H "X-Auth-Token: ${OS_TOKEN}" \
            -H "Accept: application/json" \
-           https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/resource/${resource_type}/${resource_id}/history
+           https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/resource/${resource_type}/${resource_id}/history
 
     Example output:
 
     .. code-block:: console
 
-      $ curl -s -H "X-Auth-Token: ${OS_TOKEN}" -H "Accept: application/json" https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/resource/instance/af6b97d9-d172-4e06-b565-db1e97097340/history | jq
+      $ curl -s -H "X-Auth-Token: ${OS_TOKEN}" -H "Accept: application/json" https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/resource/instance/af6b97d9-d172-4e06-b565-db1e97097340/history | jq
       [
         {
           "id": "af6b97d9-d172-4e06-b565-db1e97097340",

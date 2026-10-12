@@ -113,14 +113,14 @@ that do *not* have ``test-instance`` in their name.
            -H "X-Auth-Token: ${OS_TOKEN}" \
            -H "Content-Type: application/json" \
            -H "Accept: application/json" \
-           https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/search/resource/instance \
+           https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/search/resource/instance \
            --data-binary "@payload.json"
 
     Example output:
 
     .. code-block:: console
 
-      $ curl -s -X POST -H "X-Auth-Token: ${OS_TOKEN}" -H "Content-Type: application/json" -H "Accept: application/json" https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/search/resource/instance --data-binary "@payload.json" | jq
+      $ curl -s -X POST -H "X-Auth-Token: ${OS_TOKEN}" -H "Content-Type: application/json" -H "Accept: application/json" https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/search/resource/instance --data-binary "@payload.json" | jq
       [
         {
           "id": "d2fa2bc2-184a-4694-85f1-4db10ad37cf3",

@@ -84,14 +84,14 @@ Here is how to get object storage container resources in the Metrics Service wit
            -H "X-Auth-Token: ${OS_TOKEN}" \
            -H "Content-Type: application/json" \
            -H "Accept: application/json" \
-           https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/search/resource/swift_account \
+           https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/search/resource/swift_account \
            -d '{"=": {"original_resource_id": "{project_id}_{container}"}}'
 
     Example output:
 
     .. code-block:: console
 
-      $ curl -s -X POST -H "X-Auth-Token: ${OS_TOKEN}" -H "Content-Type: application/json" -H "Accept: application/json" https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/search/resource/swift_account -d '{"=": {"original_resource_id": "9864e20f92ef47238becfe06b869d2ac_test-container"}}' | jq
+      $ curl -s -X POST -H "X-Auth-Token: ${OS_TOKEN}" -H "Content-Type: application/json" -H "Accept: application/json" https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/search/resource/swift_account -d '{"=": {"original_resource_id": "9864e20f92ef47238becfe06b869d2ac_test-container"}}' | jq
       [
         {
           "id": "cc5d7d7c-c9c0-5b02-b7d1-cd6cc432358a",

@@ -26,7 +26,6 @@ Attributes
 The following resource attributes are available for instances.
 
 .. list-table::
-   :width: 75%
    :widths: 20 20 60
    :header-rows: 1
 
@@ -34,31 +33,34 @@ The following resource attributes are available for instances.
      - Type
      - Description
    * - ``display_name``
-     - ``string``
+     - String
      - The name of the instance.
    * - ``flavor_id``
-     - ``string``
+     - String
      - The ID of the :ref:`flavour <instance-types>` the instance is currently running as.
    * - ``flavor_name``
-     - ``string``
+     - String
      - The name of the :ref:`flavour <instance-types>` the instance is currently running as.
+   * - ``availability_zone``
+     - String
+     - The availability zone the instance is located in.
    * - ``image_ref``
-     - ``string`` | ``null``
+     - String | ``null``
      - The ID of the image the instance was originally launched from,
        for image-backed instances.
 
        **NOTE**: Not set for volume-backed instances.
    * - ``server_group``
-     - ``string`` | ``null``
-     - The server group the instance belongs to, if it is part of one.
+     - String | ``null``
+     - The ID of the server group the instance belongs to, if it is part of one.
 
        **NOTE:** Requires the ``metering.server_group`` metadata attribute
        to be defined on the instance. For more information, see :ref:`anti-affinity`.
    * - ``os_type``
-     - ``string`` | ``null``
+     - String | ``null``
      - The type of operating system the instance is running.
    * - ``os_distro``
-     - ``string`` | ``null``
+     - String | ``null``
      - The operating system distribution the instance is running.
 
 Metrics
@@ -173,7 +175,6 @@ Status Values
 Here is a table mapping ``instance`` metric values to their corresponding instance states.
 
 .. list-table::
-   :width: 25%
    :header-rows: 1
    :widths: 15 30
 
@@ -220,7 +221,6 @@ Attributes
 The following resource attributes are available for volumes.
 
 .. list-table::
-   :width: 75%
    :widths: 20 20 60
    :header-rows: 1
 
@@ -228,11 +228,21 @@ The following resource attributes are available for volumes.
      - Type
      - Description
    * - ``display_name``
-     - ``string`` | ``null``
+     - String | ``null``
      - The name of the volume, if one is set.
    * - ``volume_type``
-     - ``string``
-     - The :ref:`volume type <block-storage-volume-tiers>` this volume uses.
+     - String
+     - The name of the :ref:`volume type <block-storage-volume-tiers>` this volume uses.
+   * - ``volume_type_id``
+     - String
+     - The ID of the :ref:`volume type <block-storage-volume-tiers>` this volume uses.
+   * - ``image_id``
+     - UUID | ``null``
+     - The ID of the image this volume was created from, if created from an image.
+   * - ``instance_id``
+     - UUID | ``null``
+     - The ID of the instance this volume is attached to (if attached to one), or the
+       ID of the last instance it was attached to (if no longer attached to one).
 
 Metrics
 =======
@@ -270,7 +280,6 @@ Attributes
 The following resource attributes are available for volume snapshots.
 
 .. list-table::
-   :width: 75%
    :widths: 20 20 60
    :header-rows: 1
 
@@ -278,14 +287,14 @@ The following resource attributes are available for volume snapshots.
      - Type
      - Description
    * - ``display_name``
-     - ``string`` | ``null``
+     - String | ``null``
      - The name of the volume snapshot, if one is set.
    * - ``volume_id``
-     - ``string``
+     - String
      - The ID of the volume this snapshot was created from.
 
 Metrics
-========
+=======
 
 The following metrics are available for volume snapshot resources.
 
@@ -320,7 +329,6 @@ Attributes
 The following resource attributes are available for volume backups.
 
 .. list-table::
-   :width: 75%
    :widths: 20 20 60
    :header-rows: 1
 
@@ -328,13 +336,13 @@ The following resource attributes are available for volume backups.
      - Type
      - Description
    * - ``display_name``
-     - ``string`` | ``null``
+     - String | ``null``
      - The name of the volume backup, if one is set.
    * - ``volume_id``
-     - ``string``
+     - String
      - The ID of the volume this backup was created from.
    * - ``snapshot_id``
-     - ``string`` | ``null``
+     - String | ``null``
      - The ID of the volume snapshot that was backed up,
        if this backup was created from a snapshot.
 
@@ -374,7 +382,6 @@ Attributes
 The following resource attributes are available for images.
 
 .. list-table::
-   :width: 75%
    :widths: 20 20 60
    :header-rows: 1
 
@@ -382,13 +389,13 @@ The following resource attributes are available for images.
      - Type
      - Description
    * - ``name``
-     - ``string``
+     - String
      - The name of the image.
    * - ``container_format``
-     - ``string`` | ``null``
+     - String | ``null``
      - The container format of the image, if configured.
    * - ``disk_format``
-     - ``string`` | ``null``
+     - String | ``null``
      - The disk format of the image, if configured.
 
 Metrics
@@ -427,7 +434,6 @@ Attributes
 The following resource attributes are available for networks.
 
 .. list-table::
-   :width: 75%
    :widths: 20 20 60
    :header-rows: 1
 
@@ -435,7 +441,7 @@ The following resource attributes are available for networks.
      - Type
      - Description
    * - ``name``
-     - ``string``
+     - String
      - The name of the network.
 
 Metrics
@@ -468,7 +474,6 @@ Status Values
 Here is a table mapping ``network`` metric values to their corresponding network states.
 
 .. list-table::
-   :width: 25%
    :header-rows: 1
    :widths: 15 30
 
@@ -497,7 +502,6 @@ Attributes
 The following resource attributes are available for routers.
 
 .. list-table::
-   :width: 75%
    :widths: 20 20 60
    :header-rows: 1
 
@@ -505,7 +509,7 @@ The following resource attributes are available for routers.
      - Type
      - Description
    * - ``name``
-     - ``string``
+     - String
      - The name of the router.
 
 Metrics
@@ -576,7 +580,6 @@ Status Values
 Here is a table mapping ``router`` metric values to their corresponding router states.
 
 .. list-table::
-   :width: 25%
    :header-rows: 1
    :widths: 15 30
 
@@ -605,7 +608,6 @@ Attributes
 The following resource attributes are available for floating IPs.
 
 .. list-table::
-   :width: 75%
    :widths: 20 20 60
    :header-rows: 1
 
@@ -613,7 +615,7 @@ The following resource attributes are available for floating IPs.
      - Type
      - Description
    * - ``floating_ip_address``
-     - ``string``
+     - String
      - The allocated floating IP address.
 
 Metrics
@@ -684,7 +686,6 @@ Status Values
 Here is a table mapping ``ip.floating`` metric values to their corresponding floating IP states.
 
 .. list-table::
-   :width: 25%
    :header-rows: 1
    :widths: 15 30
 
@@ -721,7 +722,6 @@ Attributes
 The following resource attributes are available for VPNs.
 
 .. list-table::
-   :width: 75%
    :widths: 20 20 60
    :header-rows: 1
 
@@ -729,7 +729,7 @@ The following resource attributes are available for VPNs.
      - Type
      - Description
    * - ``name``
-     - ``string``
+     - String
      - The name of the VPN.
 
 Metrics
@@ -762,7 +762,6 @@ Status Values
 Here is a table mapping ``network.services.vpn`` metric values to their corresponding VPN states.
 
 .. list-table::
-   :width: 25%
    :header-rows: 1
    :widths: 15 30
 
@@ -799,7 +798,6 @@ Attributes
 The following resource attributes are available for load balancers.
 
 .. list-table::
-   :width: 75%
    :widths: 20 20 60
    :header-rows: 1
 
@@ -807,8 +805,18 @@ The following resource attributes are available for load balancers.
      - Type
      - Description
    * - ``name``
-     - ``string``
+     - String
      - The name of the load balancer.
+   * - ``availability_zone``
+     - String
+     - The availability zone the load balancer is located in.
+   * - ``vip_address``
+     - String
+     - The virtual IP address the load balancer is bound to.
+   * - ``provider``
+     - String
+     - The provider used to provision the load balancer.
+       On Catalyst Cloud, the ``amphora`` provider is used.
 
 Metrics
 =======
@@ -825,44 +833,74 @@ The following metrics are available for load balancer resources.
      - :ref:`Collection Type <metrics-collection-types>`
      - :ref:`Metric Type <metrics-metric-types>`
      - :ref:`Frequency <metrics-frequency>`
-   * - ``network.services.octavia.loadbalancer``
+   * - ``loadbalancer.provisioning``
      - The provisioning status of the load balancer.
-     - ``loadbalancer``
+     - ``status``
+     - Polling
+     - Status
+     - Long
+   * - ``loadbalancer.operating``
+     - The operating status of the load balancer.
+     - ``status``
      - Polling
      - Status
      - Long
 
-.. _metrics-load-balancer-status:
+.. _metrics-load-balancer-provisioning-status:
 
-Status Values
-=============
+Provisioning Status Values
+==========================
 
-Here is a table mapping ``network.services.octavia.loadbalancer``
-metric values to their corresponding load balancer states.
+Here is a table mapping ``loadbalancer.provisioning``
+metric values to their corresponding load balancer
+provisioning states.
 
 .. list-table::
-   :width: 25%
    :header-rows: 1
    :widths: 15 30
 
    * - Value
      - Status
-   * - ``0``
-     - ``INACTIVE``
    * - ``1``
      - ``ACTIVE``
    * - ``2``
-     - ``PENDING_CREATE``
+     - ``DELETED``
    * - ``3``
-     - ``DOWN``
+     - ``ERROR``
    * - ``4``
-     - ``CREATED``
+     - ``PENDING_CREATE``
    * - ``5``
      - ``PENDING_UPDATE``
    * - ``6``
      - ``PENDING_DELETE``
-   * - ``7``
+
+.. _metrics-load-balancer-operating-status:
+
+Operating Status Values
+=======================
+
+Here is a table mapping ``loadbalancer.operating``
+metric values to their corresponding load balancer
+operating states.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 15 30
+
+   * - Value
+     - Status
+   * - ``1``
+     - ``ONLINE``
+   * - ``2``
+     - ``DRAINING``
+   * - ``3``
+     - ``OFFLINE``
+   * - ``4``
+     - ``DEGRADED``
+   * - ``5``
      - ``ERROR``
+   * - ``6``
+     - ``NO_MONITOR``
 
 .. _metrics-coe-clusters:
 
@@ -879,7 +917,6 @@ Attributes
 The following resource attributes are available for Kubernetes clusters.
 
 .. list-table::
-   :width: 75%
    :widths: 20 20 60
    :header-rows: 1
 
@@ -887,22 +924,22 @@ The following resource attributes are available for Kubernetes clusters.
      - Type
      - Description
    * - ``name``
-     - ``string``
+     - String
      - The name of the cluster.
    * - ``master_flavor``
-     - ``string``
+     - String
      - The name of the :ref:`flavour <instance-types>` of the control plane nodes.
    * - ``node_flavor``
-     - ``string``
+     - String
      - The name of the :ref:`flavour <instance-types>` of the worker nodes in the default node group.
    * - ``docker_volume_size``
-     - ``number``
-     - The size of the container filesystem on the cluster nodes, in gigabytes.
+     - Number
+     - The size of the container filesystem on the cluster nodes, in gibibytes (GiB).
    * - ``coe_version``
-     - ``string`` | ``null``
+     - String | ``null``
      - The version of Kubernetes running in the cluster, if available.
    * - ``stack_id``
-     - ``string`` | ``null``
+     - String | ``null``
      - The prefix used to generate names for cloud resources (e.g. instances, networks)
        created by this cluster, if available.
 
@@ -949,7 +986,6 @@ Status Values
 Here is a table mapping ``cim.coe.cluster`` metric values to their corresponding cluster states.
 
 .. list-table::
-   :width: 25%
    :header-rows: 1
    :widths: 15 30
 
@@ -1006,7 +1042,6 @@ Attributes
 The following resource attributes are available for database instances.
 
 .. list-table::
-   :width: 75%
    :widths: 20 20 60
    :header-rows: 1
 
@@ -1014,24 +1049,24 @@ The following resource attributes are available for database instances.
      - Type
      - Description
    * - ``name``
-     - ``string``
+     - String
      - The name of the database instance.
    * - ``flavor_id``
-     - ``string``
+     - String
      - The ID of the :ref:`flavour <instance-types>` the database instance is currently running as.
    * - ``flavor_name``
-     - ``string``
+     - String
      - The name of the :ref:`flavour <instance-types>` the database instance is currently running as.
    * - ``datastore_type``
-     - ``string``
+     - String
      - The type of database software the instance uses (e.g. ``mysql``, ``postgresql``).
    * - ``datastore_version``
-     - ``string``
-     - The version of the database software being used
+     - String
+     - The version of database software being used
        (e.g. ``5.7.36`` for MySQL, ``12.4`` for PostgreSQL).
    * - ``volume_type``
-     - ``string`` | ``null``
-     - The :ref:`volume type <block-storage-volume-tiers>`
+     - String | ``null``
+     - The name of the :ref:`volume type <block-storage-volume-tiers>`
        of the volume backing the database instance, if the backing volume exists.
 
 Metrics
@@ -1070,7 +1105,6 @@ Status Values
 Here is a table mapping ``database.instance`` metric values to their corresponding instance states.
 
 .. list-table::
-   :width: 25%
    :header-rows: 1
    :widths: 15 30
 
@@ -1174,7 +1208,6 @@ Attributes
 The following resource attributes are available for containers.
 
 .. list-table::
-   :width: 75%
    :widths: 20 20 60
    :header-rows: 1
 
@@ -1182,7 +1215,7 @@ The following resource attributes are available for containers.
      - Type
      - Description
    * - ``storage_policy``
-     - ``string``
+     - String
      - The name of the :ref:`storage policy <object-storage-storage-policies>` (replication policy)
        this container currently uses.
 

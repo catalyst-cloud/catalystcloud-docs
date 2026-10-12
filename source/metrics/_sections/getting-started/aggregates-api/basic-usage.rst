@@ -303,7 +303,7 @@ This section demonstrates how to use the Aggregates API to perform a simple quer
            -H "X-Auth-Token: ${OS_TOKEN}" \
            -H "Content-Type: application/json" \
            -H "Accept: application/json" \
-           https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/aggregates \
+           https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/aggregates \
            --url-query "start=${start}" \
            --url-query "stop=${stop}" \
            --url-query "granularity=${granularity}" \
@@ -351,7 +351,7 @@ This section demonstrates how to use the Aggregates API to perform a simple quer
 
     .. code-block:: console
 
-      $ curl -s -X POST -H "X-Auth-Token: ${OS_TOKEN}" -H "Content-Type: application/json" -H "Accept: application/json" https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/aggregates --url-query "start=${start}" --url-query "stop=${stop}" --url-query "granularity=${granularity}" --data-binary "@payload.json" | jq
+      $ curl -s -X POST -H "X-Auth-Token: ${OS_TOKEN}" -H "Content-Type: application/json" -H "Accept: application/json" https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/aggregates --url-query "start=${start}" --url-query "stop=${stop}" --url-query "granularity=${granularity}" --data-binary "@payload.json" | jq
       {
         "measures": {
           "aggregated": [

@@ -329,7 +329,7 @@ within a defined time period.
            -H "X-Auth-Token: ${OS_TOKEN}" \
            -H "Content-Type: application/json" \
            -H "Accept: application/json" \
-           https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/search/resource/instance \
+           https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/search/resource/instance \
            --url-query "history=true" \
            --data-binary "@payload.json"
 
@@ -337,7 +337,7 @@ within a defined time period.
 
     .. code-block:: console
 
-      $ curl -s -X POST -H "X-Auth-Token: ${OS_TOKEN}" -H "Content-Type: application/json" -H "Accept: application/json" "https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/search/resource/instance?history=true" --data-binary "@payload.json" | jq
+      $ curl -s -X POST -H "X-Auth-Token: ${OS_TOKEN}" -H "Content-Type: application/json" -H "Accept: application/json" "https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/search/resource/instance?history=true" --data-binary "@payload.json" | jq
       [
         {
           "id": "af6b97d9-d172-4e06-b565-db1e97097340",

@@ -148,7 +148,7 @@ aggregation method and a granularity of 600 seconds.
       curl -s \
            -H "X-Auth-Token: ${OS_TOKEN}" \
            -H "Accept: application/json" \
-           "https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/resource/${resource_type}/${resource_id}/metric/${metric_name}/measures?start=${start}&stop=${stop}&aggregation=${aggregation}&granularity=${granularity}"
+           "https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/resource/${resource_type}/${resource_id}/metric/${metric_name}/measures?start=${start}&stop=${stop}&aggregation=${aggregation}&granularity=${granularity}"
 
     .. warning::
 
@@ -164,13 +164,13 @@ aggregation method and a granularity of 600 seconds.
       curl -s \
            -H "X-Auth-Token: ${OS_TOKEN}" \
            -H "Accept: application/json" \
-           "https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/resource/instance/af6b97d9-d172-4e06-b565-db1e97097340/metric/cpu/measures?start=2025-08-09T00%3A00%3A00%2B00%3A00&stop=2025-08-09T01%3A00%3A00%2B00%3A00&aggregation=rate%3Amean&granularity=600"
+           "https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/resource/instance/af6b97d9-d172-4e06-b565-db1e97097340/metric/cpu/measures?start=2025-08-09T00%3A00%3A00%2B00%3A00&stop=2025-08-09T01%3A00%3A00%2B00%3A00&aggregation=rate%3Amean&granularity=600"
 
     Example output:
 
     .. code-block:: console
 
-      $ curl -s -H "X-Auth-Token: ${OS_TOKEN}" -H "Accept: application/json" "https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/resource/instance/af6b97d9-d172-4e06-b565-db1e97097340/metric/cpu/measures?start=2025-08-09T00%3A00%3A00%2B00%3A00&stop=2025-08-09T01%3A00%3A00%2B00%3A00&aggregation=rate%3Amean&granularity=600" | jq
+      $ curl -s -H "X-Auth-Token: ${OS_TOKEN}" -H "Accept: application/json" "https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/resource/instance/af6b97d9-d172-4e06-b565-db1e97097340/metric/cpu/measures?start=2025-08-09T00%3A00%3A00%2B00%3A00&stop=2025-08-09T01%3A00%3A00%2B00%3A00&aggregation=rate%3Amean&granularity=600" | jq
       [
         [
           "2025-08-09T00:00:00+00:00",

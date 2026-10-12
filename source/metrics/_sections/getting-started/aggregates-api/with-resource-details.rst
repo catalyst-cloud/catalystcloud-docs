@@ -177,7 +177,7 @@ saving potentially multiple additional requests to get the metadata of found res
            -H "X-Auth-Token: ${OS_TOKEN}" \
            -H "Content-Type: application/json" \
            -H "Accept: application/json" \
-           https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/aggregates \
+           https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/aggregates \
            --url-query "start=${start}" \
            --url-query "stop=${stop}" \
            --url-query "granularity=600" \
@@ -188,7 +188,7 @@ saving potentially multiple additional requests to get the metadata of found res
 
     .. code-block:: console
 
-      $ curl -s -X POST -H "X-Auth-Token: ${OS_TOKEN}" -H "Content-Type: application/json" -H "Accept: application/json" https://api.$(echo "${OS_REGION_NAME}" | tr '_' '-').catalystcloud.nz:8041/v1/aggregates --url-query "start=${start}" --url-query "stop=${stop}" --url-query "granularity=600" --url-query "details=true" --data-binary "@payload.json" | jq
+      $ curl -s -X POST -H "X-Auth-Token: ${OS_TOKEN}" -H "Content-Type: application/json" -H "Accept: application/json" https://api.${OS_REGION_NAME}.catalystcloud.nz:8041/v1/aggregates --url-query "start=${start}" --url-query "stop=${stop}" --url-query "granularity=600" --url-query "details=true" --data-binary "@payload.json" | jq
       {
         "measures": {
           "af6b97d9-d172-4e06-b565-db1e97097340": {
