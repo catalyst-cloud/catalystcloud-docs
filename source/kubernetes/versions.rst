@@ -45,8 +45,8 @@ in the API.
      - Unsupported Date
      - Last Released Template(s)
    * - ``1.36``
-     - TBA
-     - Expected 2026-07
+     - Supported
+     - 2026-10-21
      -
      -
    * - ``1.35``
@@ -60,10 +60,10 @@ in the API.
      -
      -
    * - ``1.33``
-     - Supported
+     - Unsupported
      - 2025-05-14
-     - Expected 2026-07
-     -
+     - 2026-10-21
+     - ``kubernetes-v1.33.13-20260717``
    * - ``1.32``
      - Unsupported
      - 2025-02-05
@@ -88,6 +88,35 @@ in the API.
 **********************
 Version upgrade notes
 **********************
+
+Version v1.35 to v1.36
+======================
+
+Kubernetes `release changelog for v1.36 since v1.35`_.
+
+.. _`release changelog for v1.36 since v1.35`: https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.36.md#changelog-since-v1350
+
+In addition to the Kubernetes changes, we have:
+
+* Added the ``certificates_rollout_before_days`` :ref:`cluster label <k8s-cluster-labels>` to
+  support automated rollout of new control plane nodes with renewed cluster certificates at a set
+  number of days before expiration. Values between ``1`` and ``364`` are valid or set to ``false``
+  to disable this feature. This label is set to ``21`` by default.
+* Added the ``csi_cinder_cleanup_volumes`` :ref:`cluster label <k8s-cluster-labels>` to support
+  automatic deletion of underlying volumes of provisioned persistent volume claims when the cluster
+  that provisioned them is deleted. Set this label to ``true`` to enable the feature. This label is
+  set to ``false`` by default.
+* Support the additional :ref:`cluster and nodegroup labels <k8s-cluster-labels>` added in the
+  :ref:`21 October 2026 release of CCKS <k8s-release-2026-10-21>`.
+* Upgraded Cinder CSI to 2.32.0.
+* Upgraded base OS Flatcar to the latest stable release.
+* Upgraded containerd to 2.3.5.
+
+Note that skipping minor versions when upgrading a cluster is unsupported and
+should not be attempted. For example, before upgrading to v1.36.x, you must
+be running at least v1.35.x.
+
+.. _`Encrypting Confidential Data at Rest`: https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/
 
 Patch versions v1.33.13, v1.34.9 and v1.35.6
 ============================================

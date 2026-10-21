@@ -806,3 +806,64 @@ deleted, by specifying the cluster and nodegroup name or ID.
   Request to delete nodegroup larger-pool has been accepted.
 
 Note that though the `default-worker` node group cannot be deleted, it can be resized to `0`.
+
+.. _k8s-certificates:
+
+************
+Certificates
+************
+
+All Catalyst Cloud Kubernetes clusters are provisioned with a set of TLS
+certificates that secure communication between the control plane components,
+the worker nodes, and your clients (such as ``kubectl``). These certificates
+are created automatically for you at cluster creation time.
+
+Certificate expiration
+======================
+
+The certificates in a cluster are valid for **365 days** from the date of
+issue. Once a certificate expires, ``kubectl`` and other clients will no longer
+be able to authenticate with Kubernetes, and the control plane may report
+health issues until the certificates are renewed.
+
+If you are using a cluster template that is in support you will usually receive
+notification that your cluster certificates are about to expire, but it is good
+practice to keep track of when your cluster's certificates were issued so you
+can plan upgrades before their expiry. Upgrades will renew all certificates as
+part of the upgrade process. See the :ref:`cluster-upgrade` section for more
+information.
+
+Automatic certificate rotation
+==============================
+
+.. note::
+
+  Automatic certificate rotation is only available on cluster templates
+  **v1.36 or newer**. Clusters on older versions do not support this feature.
+  Refer to :ref:`k8s-cluster-labels` for a list of supported cluster labels.
+
+As of cluster template v1.36, automatic certificate rotation is enabled by
+default via the ``certificates_rollout_before_days``
+:ref:`cluster label <k8s-cluster-labels>` with a value of ``21``. This means
+all clusters provisioned using the default cluster labels will have their
+certificates automatically rotated 21 days before they expire. This process
+performs a rollout of new control plane nodes.
+
+.. warning::
+
+  Certificate rotation triggers a rollout of control plane nodes which may
+  impact workloads scheduled to them if configured without high availability.
+
+The rollout time before expiry can be configured at creation-time using the
+cluster label:
+
+.. code-block:: shell
+
+  openstack coe cluster create \
+    --cluster-template kubernetes-v1.36.5-20261020 \
+    --labels certificates_rollout_before_days=14 \
+    --merge-labels \
+    my-cluster
+
+For the full list of supported cluster labels, refer to the
+:ref:`k8s-cluster-labels` appendix section.

@@ -21,7 +21,7 @@ Available cluster labels
 ========================
 
 .. list-table::
-   :widths: 35 15 10 20 30
+   :widths: 35 15 15 30 35
    :header-rows: 1
 
    * - Label
@@ -49,6 +49,18 @@ Available cluster labels
      - Optional additional network to attach to cluster worker nodes.
 
        Useful for allowing access to external networks from the workers.
+   * - ``csi_cinder_cleanup_volumes``
+     - Boolean
+     - ``false``
+     - ``true`` or ``false``
+     - Enable cleanup of the corresponding Cinder volumes of persistent volume
+       claims in the cluster when it is deleted. See :ref:`k8s-volume-cleanup`
+       for more information.
+
+       **Important:** If enabled, ignores ``csi_cinder_reclaim_policy`` and the
+       reclaim policy set by any provisioned persistent volumes.
+
+       Requires v1.36 or newer. See :ref:`kubernetes-versions` for more information.
    * - ``csi_cinder_reclaim_policy``
      - Enumeration
      - ``Retain``
@@ -67,6 +79,14 @@ Available cluster labels
      - ``true`` or ``false``
      - Allows for expansion of volumes by editing the corresponding
        ``PersistentVolumeClaim`` object.
+   * - ``csi_cinder_volume_binding_mode``
+     - Enumeration or ``null``
+     - ``null``
+     - ``null``, ``Immediate``, or ``WaitForFirstConsumer``
+     - Volume binding mode of the default set of storage classes.
+
+       The default of ``null`` sets the default storage class to
+       ``WaitForFirstConsumer`` and all other storage classes to ``Immediate``.
    * - ``kube_dashboard_enabled``
      - Boolean
      - ``true``
@@ -130,12 +150,71 @@ Available cluster labels
        For more information see :ref:`k8s-rbac-roles`.
 
        With this option disabled, the :ref:`admin kubeconfig<retrieving-admin-kubeconfig>` is still available as well as `Kubernetes API Access Control <https://kubernetes.io/docs/reference/access-authn-authz/>`_.
+   * - ``certificates_rollout_before_days``
+     - Integer or ``false``
+     - ``21``
+     - Integer between ``1`` and ``364``, or ``false`` to disable
+     - Enable automatic rotation of cluster certificates a given number of days
+       before they expire, specified by the value of this label. See the
+       :ref:`k8s-certificates` section for more information.
+
+       **Important:** Certificate rotation triggers a rollout of control plane
+       nodes which may impact workloads scheduled to them if this label is
+       enabled without node redundancy.
+
+       Requires v1.36 or newer. See :ref:`kubernetes-versions` for more information.
+   * - ``server_group_policy_control_plane``
+     - Enumeration
+     - ``anti-affinity``
+     - ``affinity``, ``anti-affinity``, ``soft-affinity``, or ``soft-anti-affinity``
+     - Scheduling policy applied to the control plane server group.
+   * - ``server_group_policy_workers``
+     - Enumeration
+     - ``soft-anti-affinity``
+     - ``affinity``, ``anti-affinity``, ``soft-affinity``, or ``soft-anti-affinity``
+     - Default scheduling policy applied to a node group's corresponding server group for node
+       groups with the ``worker`` role.
+
+.. _`Encrypting Confidential Data at Rest`: https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/
+
+.. _k8s-nodegroup-labels:
+
+*****************
+Node Group Labels
+*****************
+
+Cluster node groups can have one or more **labels** applied to them,
+to control how a node group is configured.
+
+Labels can only be applied to a node group when it is created.
+
+.. _k8s-nodegroup-labels-table:
+
+Available node group labels
+===========================
+
+.. list-table::
+   :widths: 35 15 15 30 30
+   :header-rows: 1
+
+   * - Label
+     - Type
+     - Default Value
+     - Accepted Values / Examples
+     - Description
+   * - ``server_group_policy``
+     - Enumeration or ``null``
+     - ``null``
+     - ``affinity``, ``anti-affinity``, ``soft-affinity``, or ``soft-anti-affinity``
+     - Scheduling policy applied to a node group's corresponding server group. Only valid for
+       node groups with the ``worker`` role. Defaults to the value of the
+       ``server_group_policy_workers`` :ref:`cluster label <k8s-cluster-labels>` if unspecified.
 
 
 Applying labels when creating a cluster
 =======================================
 
-Labels may be set on a cluster at **creation time** either via the API or in the dashboard.
+Labels may be set on a cluster or node group at **creation time** either via the API or in the dashboard.
 
 .. tabs::
 

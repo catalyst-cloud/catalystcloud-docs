@@ -79,6 +79,21 @@ The storage class names and their availability by region are as follows:
 | b1.standard        | available | available |
 +--------------------+-----------+-----------+
 
+.. note::
+   Please refer to our :ref:`tutorials <kubernetes-tutorials>` for detailed
+   examples using persistent storage in Kubernetes.
+
+*************************************************
+Accessing PersistentVolume data without a cluster
+*************************************************
+
+If it is necessary to access the data on the ``PersistentVolume`` device without
+creating a new cluster, the volume in question will need to be attached to an
+existing Catalyst Cloud instance and then mounted as a new volume within the
+filesystem.
+
+For further information on mounting an existing volume, see :doc:`/block-storage/using-volumes`.
+
 
 Adding Storage to a Cluster
 ===========================
@@ -226,64 +241,85 @@ has a volume mounted from the storage class **block-storage-class** and the
 
 .. _kubernetes-persistent-volume-retention:
 
-***************************
 Persistent Volume Retention
-***************************
+===========================
 
 ``PersistentVolumeClaim`` and their associated ``PersistentVolume`` resources
-within a Kubernetes cluster are backed by block storage volumes. The retention
-of these block storage volumes depends on the persistent volume's reclaim
-policy inherited from its ``StorageClass``, by default.
+within a Kubernetes cluster are backed by block storage volumes. These
+resources are each managed differently depending on what stage the cluster is
+in its lifecycle.
 
-The ``csi_cinder_reclaim_policy`` cluster label (see
-:ref:`Cluster Labels <k8s-cluster-labels>`) can be used to apply a reclaim
-policy to all default ``StorageClass`` resources of a provisioned cluster (the
-default is ``Retain``, if unspecified). Persistent volumes created with any of
-the default ``StorageClass`` options follow this reclaim policy, unless
-overridden, with one notable exception:
+A persistent volume will only follow its configured reclaim policy when a
+cluster is active and operational, after which its retention is determined by
+the cluster's ``csi_cinder_cleanup_volumes``
+:ref:`cluster label <k8s-cluster-labels>` which preserves volumes by default.
 
-.. warning::
+.. _k8s-reclaim-policies:
 
-  If a cluster with persistent volumes is deleted, all underlying volumes are
-  retained and will *not* be deleted automatically, regardless of their
-  configured retention policy or the ``csi_cinder_reclaim_policy`` label set
-  for the cluster.
+****************
+Reclaim Policies
+****************
 
-Persistent volumes that are intentionally deleted while a cluster is active
-follow their configured reclaim policy. The key idea to note is that reclaim
-policies only apply to persistent volume operations and cluster deletion does
-not fall under this category. It is recommended to manage any persistent
-volumes via ``kubectl`` while a cluster is still active if you require the
-reclaim policy to apply.
+The retention of block storage volumes depends on the persistent volume's
+reclaim policy that it, by default, inherits from its
+:ref:`storage class <k8s-cinder-storage-class>`.
 
-If the ``csi_cinder_reclaim_policy`` label is unspecified, the default
-reclaim policy is ``Retain`` and is set on all ``StorageClass`` resources in a
-cluster at the time of creation. The ``Retain`` policy prevents accidental
-removal, and allows re-attachment of block storage volumes to another
-Kubernetes cluster. For some workloads, it may be preferable to use the
-``Delete`` reclaim policy which will remove both the automatically created
-``PersistentVolume`` and the underlying block storage volume when the
-``PersistentVolumeClaim`` is deleted.
+The ``csi_cinder_reclaim_policy`` :ref:`cluster label <k8s-cluster-labels>` can
+be used to apply a reclaim policy to all default storage classes of a
+provisioned cluster (the default is ``Retain``, if unspecified). Persistent
+volumes created with any of the default storage classes follow this reclaim
+policy while the cluster is active and operational, unless overridden.
+
+If the ``csi_cinder_reclaim_policy`` label is unspecified, the default reclaim
+policy is ``Retain`` and is set on all storage classes in a cluster at the time
+of creation. The ``Retain`` policy prevents accidental removal, and allows
+re-attachment of block storage volumes to another Kubernetes cluster. For some
+workloads, it may be preferable to use the ``Delete`` reclaim policy which will
+remove both the automatically created ``PersistentVolume`` and the underlying
+block storage volume when the ``PersistentVolumeClaim`` is deleted via the
+Kubernetes API.
+
+Persistent volumes that are intentionally deleted via the Kubernetes API while
+a cluster is active follow their configured reclaim policy. The key idea to
+note is that reclaim policies only apply to persistent volume operations and
+cluster deletion does not fall under this category. It is recommended to manage
+any persistent volumes via the Kubernetes API while a cluster is still active
+if you require the reclaim policy to apply. Consider enabling
+:ref:`automatic volume cleanup <k8s-volume-cleanup>` if you would prefer to
+remove all volumes on cluster deletion regardless of their reclaim policies.
 
 Refer to the Kubernetes documentation on `Persistent Volume Reclaiming`_ for
 more details.
 
-
 .. _`Persistent Volume Reclaiming`: https://kubernetes.io/docs/concepts/storage/persistent-volumes/#reclaiming
 
+.. _k8s-volume-cleanup:
 
-.. note::
-   Please refer to our :ref:`tutorials <kubernetes-tutorials>` for more detailed
-   examples using persistent storage in Kubernetes.
+**************
+Volume Cleanup
+**************
 
+.. warning::
 
-*************************************************
-Accessing PersistentVolume data without a cluster
-*************************************************
+  The following section only applies to cluster templates **v1.36 or newer**.
+  For clusters on older versions, all persistent volumes are retained on
+  cluster deletion and will *not* be deleted automatically, regardless of their
+  configured :ref:`reclaim policy <k8s-reclaim-policies>` or the
+  ``csi_cinder_reclaim_policy`` label set for the cluster.
 
-If it is necessary to access the data on the ``PersistentVolume`` device without
-creating a new cluster, the volume in question will need to be attached to an
-existing Catalyst Cloud instance and then mounted as a new volume within the
-filesystem.
+For cluster templates v1.36 or newer, volume retention after a cluster is
+deleted is determined by the ``csi_cinder_cleanup_volumes``
+:ref:`cluster label <k8s-cluster-labels>`. It is disabled by default but can
+be enabled at cluster creation time:
 
-For further information on mounting an existing volume, see :doc:`/block-storage/using-volumes`.
+.. code-block:: shell
+
+  openstack coe cluster create \
+    --cluster-template kubernetes-v1.36.5-20261020 \
+    --labels csi_cinder_cleanup_volumes=true \
+    --merge-labels \
+    my-cluster
+
+When enabled, all persistent volumes are deleted when the cluster they were
+bound to is deleted regardless of their configured
+:ref:`reclaim policy <k8s-reclaim-policies>` when the cluster was still active.
